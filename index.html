@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SmartRoute AI Pro 🚗</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg,#f0f4ff,#d6eaff);
+      font-family:'Segoe UI';
+      text-align:center;
+    }
+
+    #controls {
+      margin-top: 20px;
+    }
+
+    input, select {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background:#4a90e2;
+      color:white;
+      padding:8px 16px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+    }
+
+    button:hover {
+      background:#357abd;
+    }
+
+    #map {
+      height: 500px;
+      width: 90%;
+      margin:20px auto;
+      border:3px solid #4a90e2;
+      border-radius:12px;
+    }
+
+    #output {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+
+  <!-- Leaflet libraries -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://rawgit.com/bbecquet/Leaflet.RotatedMarker/master/leaflet.rotatedMarker.js"></script>
+
+  <!-- Your script -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <h1 style="color:#4a90e2;">SmartRoute AI Pro 🚗</h1>
+
+  <!-- Controls Section -->
+  <div id="controls">
+    <input id="startInput" placeholder="Start node (1-10)" value="1">
+    <input id="endInput" placeholder="End node (1-10)" value="5">
+
+    <select id="algoSelect">
+      <option value="dijkstra">Dijkstra (Shortest Path)</option>
+      <option value="dfs">DFS (Traversal)</option>
+    </select>
+
+    <button id="runBtn">Run Algorithm</button>
+  </div>
+
+  <div id="output"></div>
+  <div id="map"></div>
+
+</body>
+</html>
